@@ -83,6 +83,8 @@ class Profile:
                     unicodedata.normalize(self.form, k):
                         None if v is None else unicodedata.normalize(self.form, v)
                     for k, v in spec.items()}
+            else:
+                spec = spec.copy()
 
             grapheme = spec.pop(self.GRAPHEME_COL)
             if not grapheme:

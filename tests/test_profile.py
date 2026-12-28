@@ -12,6 +12,14 @@ def test_duplicate_grapheme(mocker):
     assert logging.getLogger.return_value.warning.call_args[0][0].startswith('line')
 
 
+def test_reuse_grapheme_specs():
+    specs = [{'Grapheme': 'sh', 'IPA': 'ʃ'}, {'Grapheme': 'a', 'IPA': 'a'}]
+    first = Profile(*specs)
+    second = Profile(*specs)
+
+    assert list(first.iteritems()) == list(second.iteritems()) == specs
+
+
 def test_missing_grapheme():
     with pytest.raises(ValueError):
         Profile({})
